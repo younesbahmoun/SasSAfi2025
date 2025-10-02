@@ -2,7 +2,7 @@
 #include <stdbool.h>
 #include <string.h>
 
-#define nbrContactMax 1000
+#define nbrContactMax 100
 #define longueurChaineMax 100
 bool isKayn = false;
 int i, j, nbreContactDisponible = 0;
