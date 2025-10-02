@@ -403,7 +403,8 @@ int MinAgeAnimal (struct Animal animal[MaxAnimal]) {
     return indexMinAgeAnimal;
 }
 
-void supMultiple (struct Animal animal[MaxAnimal], int sup[], int nombreId) {
+// question fin sas supprimer plusiuer animal par id
+void supprimerMultiple (struct Animal animal[MaxAnimal], int sup[], int nombreId) {
     int i, idSup, j, k;
     struct Animal anim[MaxAnimal];
 
@@ -429,33 +430,33 @@ void supMultiple (struct Animal animal[MaxAnimal], int sup[], int nombreId) {
 int main() {
     // struct Animal animal[MaxAnimal];
     struct Animal animal[MaxAnimal] = {
-        // {1, "Simba", "Lion", 5, "Savane", 190.5},
-        // {2, "Shere Khan", "Tigre", 7, "Jungle", 220.3},
-        // {3, "Melman", "Girafe", 10, "Savane", 800.0},
-        // {4, "Gloria", "Hippopotame", 12, "Riviere", 1500.0},
-        // {5, "Marty", "Zebre", 8, "Savane", 400.0},
-        // {6, "Baloo", "Ours", 15, "Foret", 300.0},
-        // {7, "King Kong", "Gorille", 20, "Jungle", 200.0},
-        // {8, "Dumbo", "Elephant", 25, "Savane", 5400.0},
-        // {9, "Skipper", "Pingouin", 4, "Aquatique", 30.5},
-        // {10, "Nemo", "Poisson clown", 2, "Aquatique", 1.2},
-        // {11, "Kaa", "Serpent", 9, "Jungle", 80.0},
-        // {12, "Rango", "Cameleon", 3, "Desert", 0.3},
-        // {13, "Alex", "Lion", 11, "Savane", 210.0},
-        // {14, "Diego", "Tigre", 13, "Jungle", 250.5},
-        // {15, "Julien", "Lemurien", 6, "Jungle", 3.5},
-        // {16, "Speedy", "Tortue", 100, "Aquatique", 250.0},
-        // {17, "Rocky", "Chameau", 14, "Desert", 500.0},
-        // {18, "Kiki", "Koala", 5, "Foret", 15.0},
-        // {19, "Polo", "Panda", 9, "Foret", 120},
-        // {20, "Toto", "Perroquet", 2, "Jungle", 1.0},
+        {1, "Simba", "Lion", 5, "Savane", 190.5},
+        {2, "Shere Khan", "Tigre", 7, "Jungle", 220.3},
+        {3, "Melman", "Girafe", 10, "Savane", 800.0},
+        {4, "Gloria", "Hippopotame", 12, "Riviere", 1500.0},
+        {5, "Marty", "Zebre", 8, "Savane", 400.0},
+        {6, "Baloo", "Ours", 15, "Foret", 300.0},
+        {7, "King Kong", "Gorille", 20, "Jungle", 200.0},
+        {8, "Dumbo", "Elephant", 25, "Savane", 5400.0},
+        {9, "Skipper", "Pingouin", 4, "Aquatique", 30.5},
+        {10, "Nemo", "Poisson clown", 2, "Aquatique", 1.2},
+        {11, "Kaa", "Serpent", 9, "Jungle", 80.0},
+        {12, "Rango", "Cameleon", 3, "Desert", 0.3},
+        {13, "Alex", "Lion", 11, "Savane", 210.0},
+        {14, "Diego", "Tigre", 13, "Jungle", 250.5},
+        {15, "Julien", "Lemurien", 6, "Jungle", 3.5},
+        {16, "Speedy", "Tortue", 100, "Aquatique", 250.0},
+        {17, "Rocky", "Chameau", 14, "Desert", 500.0},
+        {18, "Kiki", "Koala", 5, "Foret", 15.0},
+        {19, "Polo", "Panda", 9, "Foret", 120},
+        {20, "Toto", "Perroquet", 2, "Jungle", 1.0},
     };
 
     int choix, nombreAnimalAjouter, choixAfficher, choixAjouter, choixModifier, choixRecherche,
     choixStatistiques, id, idRecheche, nouveleAge;
     char nouveleHabitat[longueurChaineMax], nomSearch[longueurChaineMax], trieHabitat[longueurChaineMax];
     // int tabId[] = {1, 2, 3};
-    // supMultiple(animal, tabId, 3);
+    // supprimerMultiple(animal, tabId, 3);
 
     do {
         choix = menuPrincipale();
@@ -593,7 +594,7 @@ int main() {
                             printf("donner le nom: ");
                             fgets(nomSearch, longueurChaineMax, stdin);
                             supprimerNewline(nomSearch);
-                            if (handlerString(trieHabitat)) {
+                            if (handlerString(nomSearch)) {
                                 RechercheNomAnimal(animal, nomSearch);
                             } else {
                                 printf("nom Invalide!\n");
@@ -603,7 +604,7 @@ int main() {
                             printf("donner le nom: ");
                             fgets(nomSearch, longueurChaineMax, stdin);
                             supprimerNewline(nomSearch);
-                            if (handlerString(trieHabitat)) {
+                            if (handlerString(nomSearch)) {
                                 RechercheEspeceAnimal(animal, nomSearch);
                             } else {
                                 printf("nom Invalide!\n");
